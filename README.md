@@ -9,6 +9,9 @@ for `cognito_auth`: application code here, a self-provisioning Terraform module 
 [`terraform-modules`](https://github.com/vln-devsecops/terraform-modules), the Lambda source
 consumed as a **published, versioned npm dependency** at `terraform apply` time — never vendored.
 
+Design rationale — why the storage schema, auth model, spam handling and reCAPTCHA integration are
+the way they are — is in [`doc/`](doc/).
+
 ## Repositories
 
 | Repo | Role |
