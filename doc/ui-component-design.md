@@ -10,13 +10,29 @@ The component collects and validates fields, acquires a reCAPTCHA token, and cal
 
 It does not know the endpoint, does not make the request, and has no opinion on what happens next.
 The consumer owns the network call, its error handling, its retries and its base URL — all things
-that vary per site and that a shared component guesses wrong.
+that vary per site and that a shared component guesses wrong:
+
+```tsx
+<ContactForm
+  recaptchaSiteKey={RECAPTCHA_SITE_KEY}
+  onSubmit={async (values, recaptchaToken) => {
+    await fetch(SUBMIT_FUNCTION_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-recaptcha-token': recaptchaToken ?? '' },
+      body: JSON.stringify(values),
+    });
+  }}
+/>
+```
 
 It ships unstyled beyond structure, taking a `className`. A component that imports a CSS framework
-forces that framework on every consumer.
+forces that framework on every consumer — see
+[issue #3](https://github.com/vln-devsecops/node-contact-form/issues/3) for an optional default
+stylesheet, which wouldn't force one either.
 
-This follows the convention already established by `ui-auth` in `node-vlinder-auth`, whose forms all
-take an `onSubmit` callback with no baked-in network code.
+`ui-auth` in `node-vlinder-auth` takes the same `onSubmit`-callback-with-no-baked-in-network-code
+shape, though its design is not itself approved yet — this repo's choice stands on its own reasoning
+above, independent of that.
 
 ## reCAPTCHA v3, classic
 
@@ -80,4 +96,4 @@ Fields use custom validation and deliberately carry no `required` attribute.
 The two do not coexist in tests: jsdom intercepts form submission on a native `required` violation
 before a custom `onSubmit` handler ever runs, so a test asserting "submitting an empty field shows my
 error message" fails while the component works correctly in a browser. Pick one mechanism. This
-codebase uses custom validation, matching `ui-auth`.
+codebase uses custom validation.

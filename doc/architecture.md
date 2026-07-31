@@ -34,11 +34,9 @@ workflow's built-in `GITHUB_TOKEN` cannot read packages from another organisatio
 need a personal access token with `read:packages`. This is not a misconfiguration to be fixed at the
 publishing end; there is no setting that grants cross-org read to an Actions token.
 
-### Why the UI package is published at all
-
-The sibling `ui-auth` package in `node-vlinder-auth` is private and unpublished, because its only
-consumer lives in the same repo. This package's entire purpose is being consumed from a *different*
-repo, so it publishes. The inconsistency is deliberate — it is not an oversight to be tidied up.
+Why the UI package publishes at all — and its sibling `ui-auth` in `node-vlinder-auth` does not — is
+covered in the [root README](../README.md#build-and-release), alongside the rest of the build and
+release pipeline.
 
 ## Infrastructure consumes this at apply time
 
@@ -65,3 +63,8 @@ thing to see it, long after publish.
 
 Check this against the built `dist/` with a real `node -e "import(...)"` before publishing, not
 against the source.
+
+`contact-form-ui` currently publishes ESM only, so a consumer that loads it through Node's CJS
+resolver (rather than a bundler) cannot `require()` it —
+[issue #2](https://github.com/vln-devsecops/node-contact-form/issues/2) tracks publishing both
+formats.
